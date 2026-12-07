@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 6.0.0">
+
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"inengyang.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":false,"version":"8.11.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12},"copycode":{"enable":false,"style":null},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
+
+    <meta name="description" content="2026 年 12 月 3 日至 6 日的学习记录。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="学习周报 01：Linux 开发环境与编程习惯">
+<meta property="og:url" content="https://inengyang.github.io/2026/12/07/2026-12-06-%E5%AD%A6%E4%B9%A0%E5%91%A8%E6%8A%A5-01/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="2026 年 12 月 3 日至 6 日的学习记录。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-06T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-07T12:33:39.833Z">
+<meta property="article:author" content="DXH">
+<meta property="article:tag" content="学习周报">
+<meta property="article:tag" content="Linux">
+<meta property="article:tag" content="C++">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://inengyang.github.io/2026/12/07/2026-12-06-%E5%AD%A6%E4%B9%A0%E5%91%A8%E6%8A%A5-01/">
+
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://inengyang.github.io/2026/12/07/2026-12-06-%E5%AD%A6%E4%B9%A0%E5%91%A8%E6%8A%A5-01/","path":"2026/12/07/2026-12-06-学习周报-01/","title":"学习周报 01：Linux 开发环境与编程习惯"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>学习周报 01：Linux 开发环境与编程习惯 | Hexo</title>
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Hexo</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup"><div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off" maxlength="80"
+           placeholder="搜索..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close" role="button">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div class="search-result-container no-result">
+  <div class="search-result-icon">
+    <i class="fa fa-spinner fa-pulse fa-5x"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</div>
+        
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E5%91%A8%E5%B0%8F%E7%BB%93"><span class="nav-number">1.</span> <span class="nav-text">第一周小结</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%AC%E5%91%A8%E5%AE%9E%E9%99%85%E5%AE%8C%E6%88%90%E4%BA%86%E4%BB%80%E4%B9%88"><span class="nav-number">2.</span> <span class="nav-text">本周实际完成了什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%A4%E4%B8%AA%E5%85%B7%E4%BD%93%E7%9A%84%E6%94%B6%E8%8E%B7"><span class="nav-number">3.</span> <span class="nav-text">两个具体的收获</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98"><span class="nav-number">4.</span> <span class="nav-text">遇到的问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AE%97%E6%B3%95%E7%BB%83%E4%B9%A0"><span class="nav-number">5.</span> <span class="nav-text">算法练习</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8B%E5%91%A8%E5%87%86%E5%A4%87%E5%81%9A%E4%BB%80%E4%B9%88"><span class="nav-number">6.</span> <span class="nav-text">下周准备做什么</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author site-overview-item animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="DXH"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">DXH</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap site-overview-item animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">1</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author site-overview-item animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/INengYang" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;INengYang" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-dimmer"></div>
+
+
+    </header>
+
+    
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://inengyang.github.io/2026/12/07/2026-12-06-%E5%AD%A6%E4%B9%A0%E5%91%A8%E6%8A%A5-01/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="DXH">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Hexo">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="学习周报 01：Linux 开发环境与编程习惯 | Hexo">
+      <meta itemprop="description" content="2026 年 12 月 3 日至 6 日的学习记录。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          学习周报 01：Linux 开发环境与编程习惯
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-12-07 00:00:00 / 修改时间：20:33:39" itemprop="dateCreated datePublished" datetime="2026-12-07T00:00:00+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/" itemprop="url" rel="index"><span itemprop="name">学习记录</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">2026 年 12 月 3 日至 6 日的学习记录。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+        <h2 id="第一周小结"><a href="#第一周小结" class="headerlink" title="第一周小结"></a>第一周小结</h2><p>12 月 3 日到 6 日，我装好了 WSL2 和 Ubuntu，在 Linux 里编译运行了自己写的 C++ 程序。之后用 CMake 构建了一个多文件小项目，做了两次 Git 提交，也用 gdb 打断点、单步执行和查看变量。算法写了四道数组基础题，前三道在第二天重写正确。第 1480 题让我看到，复用上一步的累计和，就能把反复求和改成一次遍历。</p>
+<p>Shell 练习比预想中费时间，第一讲的 18 道题做完了前 4 道。周日又集中接触了 Git、CMake 和 gdb，配置和命令还需要查笔记。第二周继续每天一道新题，并复盘重写前一天写过的题。工具学习分小段做，接着做 Shell 第 5 题，补上崩溃定位和 ASan。</p>
+<h2 id="本周实际完成了什么"><a href="#本周实际完成了什么" class="headerlink" title="本周实际完成了什么"></a>本周实际完成了什么</h2><ul>
+<li>装好 WSL2 Ubuntu，并在 Linux 中编译运行自己写的 C++ 程序，输出问候语和 1 到 10 的和。</li>
+<li>练习文件写入、追加、复制和改名；用 <code>grep &quot;error&quot; run.log | wc -l</code> 筛选并统计日志中的两行错误信息。</li>
+<li>将 Missing Semester 学习主线校正为 2026 版，读完程序介绍，分段学习了 Bash 语法、脚本选项及测试脚本；正文讲解已覆盖到末尾，独立运用仍待检验。完成第一讲练习 1–4，共 4&#x2F;18，暂时停在第 5 题的标准流重定向。</li>
+<li>在 Ubuntu 的 <code>toolchain-lab</code> 仓库完成两次提交：<code>20b11a5</code> 保存项目说明和忽略规则，<code>0e963d9</code> 保存 CMake 配置与多文件源码。Debug 构建运行输出 <code>sum = 30</code>；用 gdb 完成断点、单步、变量查看和调用栈观察，程序正常结束。</li>
+</ul>
+<h2 id="两个具体的收获"><a href="#两个具体的收获" class="headerlink" title="两个具体的收获"></a>两个具体的收获</h2><p>12 月 3 日完成第 1480 题后，对优化思路的复述：</p>
+<blockquote>
+<p>优化版直接和前一个已经求和的数据相加，不会从第一个元素开始再加一遍。</p>
+</blockquote>
+<p>对应的实现是复用前一个位置的累计和，将双层循环改为一次遍历。</p>
+<p>第 283 题「移动零」有一种写法，遇到零就用 <code>vector::erase</code> 删除，再用 <code>push_back(0)</code> 把零补到末尾。当时的提示提到，如果删除时重新分配缓冲区并复制剩余元素，就可能产生 <code>O(n)</code> 额外空间，超出题目的空间要求。提示里的 <code>may</code> 表示可能性，无法据此判断实际是否发生过内存分配。<a target="_blank" rel="noopener" href="https://leetcode.cn/problems/move-zeroes/">力扣第 283 题</a></p>
+<p>对这里的 <code>vector&lt;int&gt;</code>，删除中间元素时，后面的元素在原缓冲区内前移。接着的 <code>push_back(0)</code> 只把长度恢复到原值，已有容量足够。逐个删除的主要开销是反复搬移，最坏耗时 <code>O(n²)</code>。<a target="_blank" rel="noopener" href="https://eel.is/c++draft/vector.modifiers">C++ <code>vector</code> 修改操作</a></p>
+<p>这个循环还有一个下标错误。力扣复测时，<code>[0,0,1]</code> 得到 <code>[0,1,0]</code>，预期为 <code>[1,0,0]</code>。删掉第一个零后，第二个零移到当前下标。本轮结束时 <code>x++</code>，下一轮便跳过了它。最终采用双指针，按顺序把非零元素移到数组前面，耗时 <code>O(n)</code>，额外空间为 <code>O(1)</code>。</p>
+<h2 id="遇到的问题"><a href="#遇到的问题" class="headerlink" title="遇到的问题"></a>遇到的问题</h2><p>第 283 题最初卡在两个指针何时前进。明确扫描指针每轮前进、写入指针只在放好非零元素后前进，才完成实现。第二天重新写了一遍，结果正确。第 26 题两次提交的耗时相差 1 ms，两版的复杂度相同，单次计时会有波动。</p>
+<p>第一次 Git 提交时遇到作者身份未配置的报错，给练习仓库设置本地身份后解决。截至 12 月 6 日，CMake 配置和 gdb 命令可以查笔记完成，接下来还需要练习独立使用。</p>
+<h2 id="算法练习"><a href="#算法练习" class="headerlink" title="算法练习"></a>算法练习</h2><table>
+<thead>
+<tr>
+<th>题目</th>
+<th>实际状态</th>
+<th>一个收获或疑问</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1480. 一维数组的动态和</td>
+<td>12&#x2F;03 提交通过；初版独立完成，优化经提示完成；12&#x2F;04 复写反馈完全正确</td>
+<td>从 O(n²) 重复求和改为 O(n) 时间、O(1) 额外空间的累计更新。12&#x2F;03 平台单次提交显示 0 ms、12.25 MB。</td>
+</tr>
+<tr>
+<td>344. 反转字符串</td>
+<td>12&#x2F;04 自行写出镜像下标交换实现，已提交通过，停止条件复述通过；12&#x2F;05 复写反馈完全正确</td>
+<td>遍历前半段，交换下标 x 与 n-1-x 的字符；时间 O(n)、额外空间 O(1)。遍历完整数组会把每对位置交换两次，还原输入。平台两次提交显示：带调试打印为 4 ms，删除打印后为 0 ms，作为单次提交观察值记录。</td>
+</tr>
+<tr>
+<td>283. 移动零</td>
+<td>12&#x2F;05 提交通过；自行想到快慢指针，在指针更新规则的提示后完成交换法；12&#x2F;06 复写反馈完全正确</td>
+<td>快指针每轮前进，慢指针只在安置非零元素后前进；时间 O(n)、额外空间 O(1)，与所对照的官方交换法一致。单次提交截图为 1 ms、23.25 MB，耗时排名不等同于算法复杂度。</td>
+</tr>
+<tr>
+<td>26. 删除有序数组中的重复项</td>
+<td>12&#x2F;06 提供正确代码并反馈 runtime 0 ms；在题意与双指针方向提示后自行写出实现，待后续复写</td>
+<td>扫描数组，遇到不同于最后一个保留值的元素，就放到有效前缀的下一位置；返回有效长度 <code>k</code>，其后的内容不影响判题。时间 O(n)、额外空间 O(1)，代码中始终 <code>k == a + 1</code>。</td>
+</tr>
+</tbody></table>
+<h2 id="下周准备做什么"><a href="#下周准备做什么" class="headerlink" title="下周准备做什么"></a>下周准备做什么</h2><ul>
+<li>从 Shell 第一讲练习 5 继续，每次安排少量题目，巩固标准流、退出状态与脚本。</li>
+<li>简短复习 CMake 与 gdb，从已布置的空指针崩溃示例继续，随后练习 ASan，并保存后续源码版本。</li>
+<li>复盘并重写第 26 题，解释有效前缀与返回长度的关系。之后每天复盘重写前一天的题，再做当天的新题。</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E5%AD%A6%E4%B9%A0%E5%91%A8%E6%8A%A5/" rel="tag"># 学习周报</a>
+              <a href="/tags/Linux/" rel="tag"># Linux</a>
+              <a href="/tags/C/" rel="tag"># C++</a>
+          </div>
+
+        
+
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+
+<div class="copyright">
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">DXH</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous"></script>
+<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script>
+
+  
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.4.0/search.js" integrity="sha256-vXZMYLEqsROAXkEw93GGIvaB2ab+QW6w3+1ahD9nXXA=" crossorigin="anonymous"></script>
+<script src="/js/third-party/search/local-search.js"></script>
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"none","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.0/es5/tex-mml-chtml.js","integrity":"sha256-r+3itOMtGGjap0x+10hu6jW/gZCzxHsoKrOd7gyRSGY="}}</script>
+<script src="/js/third-party/math/mathjax.js"></script>
+
+
+
+</body>
+</html>
